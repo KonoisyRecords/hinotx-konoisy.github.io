@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 // NOT fOuNd</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@700&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:#080808;
+ color:#eee;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ font-family:'Space Mono',monospace;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:repeating-linear-gradient(
+  transparent 0px,transparent 3px,
+  rgba(255,255,255,.07) 4px
+ );
+ pointer-events:none;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ width:100%;
+ height:2px;
+ background:#d5ff00;
+ box-shadow:0 0 20px #d5ff00;
+ top:0;
+ animation:scan 4s linear infinite;
+}
+
+@keyframes scan{to{top:110vh}}
+
+.container{
+ width:100%;
+ text-align:center;
+ position:relative;
+ padding:30px;
+}
+
+.warning{
+ color:#ff2d8d;
+ font-size:12px;
+ letter-spacing:8px;
+ animation:blink 1s steps(2) infinite;
+}
+
+@keyframes blink{50%{opacity:0}}
+
+h1{
+ font-family:'Anton',Impact,sans-serif;
+ font-size:clamp(90px,22vw,260px);
+ line-height:.85;
+ margin:35px 0;
+ letter-spacing:-.04em;
+ color:#eee;
+ text-shadow:7px 0 #ff2d8d,-7px 0 #4be7ff;
+ animation:glitch 1.8s infinite;
+}
+
+@keyframes glitch{
+ 0%,90%,100%{transform:translate(0)}
+ 91%{transform:translate(-7px,3px)}
+ 93%{transform:translate(8px,-3px)}
+ 95%{transform:translate(-3px,1px)}
+}
+
+.error{
+ font-family:'Anton',Impact,sans-serif;
+ font-size:clamp(35px,8vw,95px);
+ color:#d5ff00;
+ letter-spacing:.04em;
+ transform:skew(-8deg);
+}
+
+.description{
+ color:#aaa;
+ font-size:clamp(10px,1.5vw,13px);
+ line-height:2.2;
+ letter-spacing:1px;
+ margin-top:35px;
+}
+
+.line{
+ width:min(500px,80%);
+ height:2px;
+ margin:30px auto;
+ background:linear-gradient(
+  90deg,transparent,#ff2d8d,#d5ff00,#4be7ff,transparent
+ );
+}
+
+.back{
+ display:inline-block;
+ border:1px solid #d5ff00;
+ color:#d5ff00;
+ padding:12px 25px;
+ margin-top:25px;
+ text-decoration:none;
+ font-size:11px;
+ letter-spacing:3px;
+ transition:.2s;
+}
+
+.back:hover{
+ background:#d5ff00;
+ color:#080808;
+ box-shadow:0 0 30px #d5ff00;
+}
+
+.corner{
+ position:fixed;
+ font-size:9px;
+ color:#666;
+ letter-spacing:2px;
+}
+
+.tl{top:20px;left:20px}
+.tr{top:20px;right:20px}
+.bl{bottom:20px;left:20px}
+.br{bottom:20px;right:20px}
+
+</style>
+</head>
+
+<body>
+
+<div class="corner tl">KONOISY RECORDS // SYSTEM</div>
+<div class="corner tr">ERR_404</div>
+<div class="corner bl">SIGNAL LOST_</div>
+<div class="corner br">ROTAENO.exe</div>
+
+<main class="container">
+
+ <div class="warning">!!! CRITICAL ERROR !!!</div>
+
+ <h1>404</h1>
+
+ <div class="error">NOT FOUND.</div>
+
+ <div class="line"></div>
+
+ <div class="description">
+  ThE REquEsTEd uRl wAs NOT fOuNd ON This sErvEr.<br>
+  ThE pAgE mAy hAvE bEEn mOvEd, dElETEd, Or NEvEr ExIsTEd.<br>
+  PlEAsE chEck ThE uRl ANd Try AgAIN.
+ </div>
+
+ <a class="back" href="/">RETURN TO BASE</a>
+
+</main>
+</body>
+</html>

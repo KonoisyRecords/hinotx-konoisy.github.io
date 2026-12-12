@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070707">
+<meta name="description" content="Konoisy Records × Hinotx — independent creative collective. Hardcore, hard dance, experimental music, games and visual works.">
+<title>KONOISY RECORDS//HINOTX</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+:root{--bg:#070707;--fg:#F0EFE8;--acid:#FDE201;--pink:#ff287d;--cyan:#F0EFE8;--muted:#969696;--line:#343434;--mono:"Space Mono",monospace;--display:"Barlow Condensed",Impact,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.10;background:repeating-linear-gradient(0deg,transparent 0 2px,#fff 3px 3px);mix-blend-mode:screen}
+body:after{content:"";position:fixed;inset:0;z-index:19;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1320px,calc(100% - 44px));margin:auto}
+.mono{font-family:var(--mono)}
+.topline{height:5px;background:linear-gradient(90deg,var(--acid) 0 27%,var(--pink) 27% 61%,var(--cyan) 61% 100%)}
+nav{position:sticky;top:0;z-index:15;background:rgba(7,7,7,.94);backdrop-filter:blur(14px);border-bottom:1px solid #555}
+.navin{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{font:800 21px var(--display);letter-spacing:.06em;white-space:nowrap}
+.brand{color:#F0EFE8}.logo-o{color:#FDE201}
+.links{display:flex;gap:clamp(12px,2.8vw,36px);font:11px var(--mono);letter-spacing:.12em;color:#aaa}
+.links a{display:inline-block;padding:10px 2px;position:relative}
+.links a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:var(--acid);transition:right .12s}
+.links a:hover{color:var(--acid);animation:navTripleFlash .66s steps(1,end) 1}
+.links a:hover:after{right:0}
+@keyframes navTripleFlash{
+  0%,33.32%,66.64%{color:#373737;text-shadow:none}
+  16.66%,49.98%,83.3%,100%{color:var(--acid);text-shadow:0 0 8px var(--acid),0 0 20px #FDE201}
+}
+.hero{min-height:calc(94svh - 67px);position:relative;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid #555}
+.hero:before{content:"";position:absolute;width:72vw;height:72vw;max-width:1000px;max-height:1000px;border:1px solid #292929;border-radius:50%;right:-22vw;top:-8%;box-shadow:0 0 0 26px #0b0b0b,0 0 0 27px #292929,0 0 0 78px #090909,0 0 0 79px #252525,0 0 0 150px #090909}
+.hero:after{content:"KR//";position:absolute;right:1vw;bottom:-.2em;font:900 39vw/.75 var(--display);letter-spacing:-.09em;color:#111;z-index:0}
+.hero-content{position:relative;z-index:1;padding:100px 0 72px;width:100%}
+.overline{font:11px var(--mono);letter-spacing:.22em;color:var(--acid)}
+.hero h1{color:#F0EFE8;font:900 clamp(78px,16vw,218px)/.72 var(--display);letter-spacing:-.065em;margin:34px 0 36px;text-transform:uppercase;position:relative;width:max-content;max-width:100%;text-shadow:5px 0 var(--pink),-4px 0 var(--cyan)}
+.hero h1 .outline{display:block;color:transparent;-webkit-text-stroke:1.5px var(--fg);margin-left:11vw;text-shadow:none}.hero h1 .outline .logo-o{color:#FDE201;-webkit-text-stroke:0}
+.hero-copy{max-width:720px;font-size:clamp(16px,2vw,20px);line-height:1.9;color:#c2c2c2}
+.hero-copy strong{color:var(--fg)}
+.hero-meta{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:60px}
+.coordinates{font:10px/2 var(--mono);color:#888;letter-spacing:.08em}
+.stamp{width:130px;height:130px;flex:0 0 auto;border:2px solid var(--acid);display:grid;place-items:center;text-align:center;color:var(--acid);font:700 11px/1.45 var(--mono);transform:rotate(9deg);position:relative}
+.stamp:before{content:"";position:absolute;inset:7px;border:1px dashed var(--acid)}
+.stamp:after{content:"";position:absolute;inset:-8px;border:1px solid var(--pink);transform:rotate(13deg)}
+.ticker{overflow:hidden;border-bottom:1px solid #555;background:var(--acid);color:#070707;transform:skewY(-1deg);margin:0 0 -4px}
+.ticker-track{display:flex;width:max-content;animation:marquee 22s linear infinite;font:900 21px var(--display);letter-spacing:.08em;padding:12px 0}
+.ticker-track span{padding:0 28px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:clamp(78px,10vw,142px) 0;border-bottom:1px solid var(--line);position:relative}
+section:before{content:"";position:absolute;left:0;top:26px;width:100%;height:1px;background:linear-gradient(90deg,var(--pink),transparent 38%,var(--cyan));opacity:.55}
+.section-head{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-bottom:44px}
+.index{font:11px var(--mono);color:var(--pink);letter-spacing:.17em;white-space:nowrap;padding-top:8px}
+h2{font:900 clamp(50px,9.5vw,122px)/.8 var(--display);letter-spacing:-.05em;text-transform:uppercase;margin:0;max-width:960px}
+h2 .stroke{color:transparent;-webkit-text-stroke:1px var(--fg)}
+.intro{font-size:clamp(18px,2.2vw,24px);line-height:1.85;max-width:960px;color:#d1d1d1}
+.bodycopy{max-width:900px;color:#999;line-height:2.05;font-size:14px}
+.acid{color:var(--acid)}.pink{color:var(--pink)}.cyan{color:var(--cyan)}
+.manifesto{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:end;margin-top:62px}
+.bigline{font:900 clamp(40px,7vw,86px)/.86 var(--display);letter-spacing:-.03em;text-transform:uppercase}
+.bigline b{color:var(--acid)}
+.sticker{border:1px solid var(--pink);padding:24px;transform:rotate(-2deg);font:11px/1.9 var(--mono);color:#ccc;max-width:420px;background:#0b0b0b;box-shadow:8px 8px 0 #24101a}
+.sticker strong{color:var(--pink);font-size:14px}
+.history{margin-top:55px;border-left:2px solid var(--acid);padding-left:28px;display:grid;gap:26px}
+.event{position:relative;max-width:900px}
+.event:before{content:"";position:absolute;left:-35px;top:7px;width:10px;height:10px;background:var(--pink);box-shadow:0 0 0 4px #24101a}
+.event time{font:10px var(--mono);color:var(--cyan);letter-spacing:.14em}
+.event h3{font:800 26px var(--display);margin:7px 0}
+.event p{font-size:14px;line-height:1.9;color:#999;margin:0}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#383838;border:1px solid #383838;margin-top:48px}
+.project{background:#0b0b0b;padding:clamp(24px,4vw,44px);min-height:280px;position:relative;overflow:hidden}
+.project:after{content:attr(data-no);position:absolute;right:-8px;bottom:-58px;font:900 190px/.8 var(--display);color:#151515;pointer-events:none}
+.project>*{position:relative;z-index:1}
+.project .type{font:10px var(--mono);letter-spacing:.18em;color:var(--cyan)}
+.project h3{font:900 clamp(28px,4.2vw,51px)/.94 var(--display);margin:20px 0 14px;text-transform:uppercase;max-width:650px}
+.project p{max-width:650px;color:#aaa;line-height:1.95;font-size:14px}
+.project .status{display:inline-block;margin-top:15px;border:1px solid #555;padding:6px 10px;font:9px var(--mono);letter-spacing:.12em;color:var(--acid)}
+.project.feature{grid-column:1/-1;min-height:340px;background:linear-gradient(115deg,#191919,#090909 72%)}
+.project.feature h3{font-size:clamp(40px,7vw,88px)}
+.project.feature:before{content:"GAME / META / YOU";position:absolute;right:-2%;top:12%;font:900 clamp(45px,9vw,130px)/.8 var(--display);color:#191919;transform:rotate(-8deg);white-space:nowrap}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:#383838;margin-top:48px;border:1px solid #383838}
+.person{background:#090909;padding:clamp(24px,3vw,38px);min-height:245px;position:relative}
+.person:before{content:"";position:absolute;right:18px;top:18px;width:22px;height:22px;border-top:1px solid var(--pink);border-right:1px solid var(--pink)}
+.person h3{font:900 clamp(28px,4vw,42px) var(--display);margin:10px 0}
+.person p{font-size:13px;line-height:1.9;color:#aaa;margin:0;max-width:580px}
+.person small{font:9px var(--mono);color:var(--pink);letter-spacing:.14em}
+.person .tags{margin-top:18px;color:var(--acid);font:10px/1.8 var(--mono);letter-spacing:.04em}
+.tracklist{border-top:1px solid #555;margin-top:48px}
+.track{display:grid;grid-template-columns:58px 1fr 1.2fr;gap:20px;padding:19px 0;border-bottom:1px solid #333;align-items:start}
+.track .n{font:12px var(--mono);color:var(--pink)}
+.track b{font:800 clamp(19px,3vw,30px)/1 var(--display);text-transform:uppercase}
+.track span:last-child{font-size:12px;line-height:1.8;color:#888}
+.hinotx{background:#eee;color:#080808}
+.hinotx .index{color:#d90062}
+.hinotx h2 .stroke{-webkit-text-stroke-color:#080808}
+.hinotx .intro,.hinotx .bodycopy{color:#343434}
+.hino-mark{font:900 clamp(70px,19vw,240px)/.8 var(--display);letter-spacing:-.09em;margin:50px 0 28px;overflow-wrap:anywhere}
+.hino-mark span{color:transparent;-webkit-text-stroke:1.5px #080808}
+.hino-rule{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #888;padding-top:15px;font:10px var(--mono)}
+.manifesto-end{padding:90px 0 110px;text-align:center;overflow:hidden}
+.manifesto-end p{font:900 clamp(44px,10vw,122px)/.83 var(--display);letter-spacing:-.05em;margin:0;text-transform:uppercase}
+.manifesto-end p span{color:var(--acid);text-shadow:3px 0 var(--pink),-3px 0 var(--cyan)}
+footer{padding:30px 0 48px;color:#777;font:10px/2 var(--mono);letter-spacing:.08em}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){
+ .navin{align-items:flex-start;flex-direction:column;padding:12px 0}.links{width:100%;justify-content:space-between;gap:8px;font-size:9px}
+ .hero:before{right:-55vw;top:16%}.hero-meta{align-items:start}.stamp{width:94px;height:94px;font-size:9px}
+ .manifesto{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.project.feature{grid-column:auto}.people{grid-template-columns:1fr}
+ .section-head{display:block}.index{display:block;margin-bottom:22px}.track{grid-template-columns:35px 1fr}.track span:last-child{grid-column:2}
+}
+@media(max-width:460px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:19vw}.hero h1 .outline{margin-left:5vw}.hero-meta{margin-top:42px}.stamp{width:78px;height:78px}.coordinates{font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}.links a:hover{animation:none}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<nav><div class="wrap navin">
+<a class="brand" href="#top">K<span class="logo-o">O</span>N<span class="logo-o">O</span>ISY REC<span class="logo-o">O</span>RDS</a>
+<div class="links"><a href="#label">LABEL</a><a href="#works">PROJECTS</a><a href="#crew">CREW</a><a href="#hinotx">HINOTX</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-content">
+<div class="overline">INDEPENDENT CREATIVE COLLECTIVE // SIGNAL ARCHIVE</div>
+<h1>K<span class="logo-o">O</span>N<span class="logo-o">O</span>ISY<span class="outline">REC<span class="logo-o">O</span>RDS</span></h1>
+<p class="hero-copy"><strong>NO GENRE CAN CONTAIN THE WHOLE SIGNAL.</strong><br>
+从 Speedcore 出发，但绝不把 Speedcore 当作边界。Hardcore、Hard Dance、Techno、Noise、旋律、游戏与视觉企划——不同成员带着各自的声音语言进入同一个创作现场。</p>
+<div class="hero-meta">
+<div class="coordinates">KONOISY RECORDS × HINOTX<br>ORIGIN POINT : SPEEDCORE<br>OUTPUT : MUSIC / GAME / VISUAL / EXPERIMENT<br>STATUS : ACTIVE TRANSMISSION_</div>
+<div class="stamp">NO FIXED<br>GENRE<br>NO SAFE<br>FORM<br><small>— K.R. —</small></div>
+</div>
+</div></header>
+<div class="ticker"><div class="ticker-track">
+<span>HARDCORE IS NOT A LIMIT</span><span>NOISE / MELODY / GAME / VISUAL</span><span>BREAK THE FORMAT</span><span>HARDCORE IS NOT A LIMIT</span><span>NOISE / MELODY / GAME / VISUAL</span><span>BREAK THE FORMAT</span>
+</div></div>
+
+<main>
+<section id="label"><div class="wrap">
+<div class="section-head"><span class="index">01 — LABEL / MANIFESTO</span><h2>NO RULES.<br><span class="stroke">NO SAFE MODE.</span></h2></div>
+<p class="intro">Konoisy Records 是一个以电子音乐为重要起点、同时延伸至游戏与视觉创作的独立团队。厂牌从 Speedcore 出发，但创作方向并不被单一速度、音色或曲风定义。</p>
+<p class="bodycopy">Gabber、Mainstream Hardcore、Frenchcore、Uptempo、Zaag、Rawstyle、Hardstyle、Schranz、Hard Techno、Trance、Breakcore、Psy、Extratone、Noise、Industrial……这些名字不是一份必须完成的清单，而是团队成员各自探索、交叉合作时会经过的声音区域。可以让旋律承担叙事，也可以让 Kick 和失真把结构推向极限；可以做有明确段落的作品，也可以把不同流派的节奏逻辑扔进同一首曲子里。Konoisy 不追求把所有作品磨成同一种声音，而是保留成员之间的差异，让合作本身成为作品的一部分。</p>
+<div class="manifesto">
+<div class="bigline">WE MAKE<br><b>LOUD THINGS.</b><br>WE BREAK<br>THE SHAPE.</div>
+<div class="sticker"><strong>CREATIVE POLICY / 001</strong><br>GENRE IS A TOOL, NOT A CAGE.<br>MELODY IS NOT THE ENEMY OF NOISE.<br>FAST DOES NOT MEAN FORMULAIC.<br>ONE TEAM — MULTIPLE CREATIVE DIRECTIONS.<br><br>KEEP IT LOUD. KEEP IT WEIRD.</div>
+</div>
+<div class="history">
+<div class="event"><time>ORIGIN / EARLY PHASE</time><h3>从 Speedcore 开始</h3><p>Konoisy Records 的创作起点与 Speedcore 密切相关。随着团队成员带入 Frenchcore、Hardcore、Hardstyle、Techno、Breakcore 等不同方向，厂牌逐渐形成跨风格、跨媒介的创作面貌。</p></div>
+<div class="event"><time>2026.09.19 / NETEASE CLOUD MUSIC</time><h3>厂牌名称首次可检索</h3><p>2026 年 9 月 19 日，Konoisy Records 已入驻网易云音乐。</p></div>
+<div class="event"><time>2026 / PHYSICAL RELEASE</time><h3>《REcOvERy wORld》CD</h3><p>《REcOvERy wORld》专辑将世界危机、音乐与“拯救世界”的叙事意象放在同一套概念之中。</p></div>
+<div class="event"><time>2026.10.23 / BANDCAMP</time><h3>《LOUDER?!OK?》</h3><p>Konoisy Records第一作，《REcOvERy wORld》中将收录《LOUDER?!OK?(KR all star Rework²)》重制版本。</p></div>
+</div>
+</div></section>
+
+<section id="works"><div class="wrap">
+<div class="section-head"><span class="index">02 — PROJECT ARCHIVE</span><h2>MORE THAN<br><span class="stroke">A LABEL.</span></h2></div>
+<p class="intro">Konoisy 的作品档案不只收录音乐发行，也记录游戏、角色与视觉企划。每个项目都有自己的媒介、结构与表达方式。</p>
+<div class="project-grid">
+<article class="project feature" data-no="01">
+<div class="type">GAME PROJECT / ORIGINAL WORK</div><h3>致屏幕彼端的你与我(们)</h3>
+<p>团队游戏创作档案中的 Galgame 项目。美术素材经过加工后也曾进入 Konoisy Records 的背景视觉体系。项目名称把“屏幕彼端”的双方放在同一个标题里，为角色、观看者与媒介之间的关系留下了开放空间。（就是懒得再画...）</p>
+<span class="status">GAME / VISUAL ARCHIVE</span>
+</article>
+<article class="project" data-no="02">
+<div class="type">MUSIC / ALBUM</div><h3>REcOvERy wORld</h3>
+<p>厂牌初专辑。神秘社团Ko***** Re***** 播放《LOUDER?!OK?》时音量太大为故事开端，Napusaki 的 Bass&Kick 让世界走向毁灭，随后故事围绕“拯救／恢复世界”展开。专辑标题与“准备好拯救世界了吗？”这一叙事线索互相呼应。</p>
+<span class="status">ALBUM / CD RECEIVED</span>
+</article>
+<article class="project" data-no="03">
+<div class="type">MUSIC / ALBUM & REWORK</div><h3>LOUDER?!OK?</h3>
+<p>以 Konoisy Records 名义出现的音乐作品。现有发行记录标注 2026 年 10 月 23 日。作品之后延伸出《LOUDER?!OK?(KR all star Rework²)》，更加暴力，爽快，复杂的加长重制版本。</p>
+<span class="status">RELEASE / REWORK ARCHIVE</span>
+</article>
+<article class="project" data-no="04">
+<div class="type">MUSIC / COLLABORATION</div><h3>TheWorldEND</h3>
+<p>《REcOvERy wORld》相关曲目，RoTaeNo、KonoEmc²强强联手合作曲。高速...硬核？NOISE!</p>
+<span class="status">ALBUM TRACK / COLLABORATION</span>
+</article>
+<article class="project" data-no="05">
+<div class="type">MUSIC / TRACK TITLES</div><h3>R U ready 2 save the world?</h3>
+<p>《REcOvERy wORld》相关曲。由Hoshikawa Shizuku制作，可爱就行！</p>
+<span class="status">TRACK ARCHIVE</span>
+</article>
+<article class="project" data-no="06">
+<div class="type">MUSIC / TRACK TITLES</div><h3>Who's afraid the SMALLWHITE?</h3>
+<p>《REcOvERy wORld》相关曲。KonoEmc²:TQBF最牛逼</p>
+<span class="status">TRACK ARCHIVE</span>
+</article>
+<article class="project" data-no="07">
+<div class="type">CREATIVE PROJECT / TITLE ARCHIVE</div><h3>身处裙摆与裤子间的星川雫同学！</h3>
+<p>RoTaeNO与Hoshikawa Shizuku早期文本作品，暂不公开。</p>
+<span class="status">CREATIVE TITLE ARCHIVE</span>
+</article>
+</div>
+<p class="bodycopy" style="margin-top:25px">WE ARE KONOISY</p>
+</div></section>
+
+<section id="crew"><div class="wrap">
+<div class="section-head"><span class="index">03 — CREW / SOUND PROFILES</span><h2>ONE TEAM.<br><span class="stroke">MANY SIGNALS.</span></h2></div>
+<p class="intro">Konoisy Records成员大赏</p>
+<div class="people">
+<article class="person"><small>CREW / 01 — CLUB LEAD</small><h3>RoTaeNo</h3><p>社团长。声音方向横跨 Gabber、Hardstyle 与 Hardcore，也涉及 Trance、Noise 和 Industrial。其风格范围从以重型四拍和强烈 Kick 为核心的 Hard Dance，到更偏氛围、合成器与工业质感的电子声音；不是只围绕单一 Hardcore 子流派展开。也有社团独创的KARAKARA hardcore曲风。<br>（DJ RoTaeNo / 若提诺）</p><div class="tags">GABBER / HARDSTYLE / HARDCORE<br>TRANCE / NOISE / INDUSTRIAL<br>TECHNO / KARAKARA HARDCORE</div></article>
+<article class="person"><small>CREW / 02 — SOUND ARRAY</small><h3>Napusaki sound array</h3><p>主要涉及 Frenchcore，同时也探索 Gate、Schranz、Zaag 与 Slowtempo。其风格跨度既包含高速、强冲击的 Frenchcore ，也延伸到更机械、更具压迫感的 Schranz ，以及速度放缓后的节奏实验。<br>（ナプサキ sound array）</p><div class="tags">FRENCHCORE / GATE / HARD TECHNO<br>ZAAG / SLOWTEMPO / SCHRANZ</div></article>
+<article class="person"><small>CREW / 03 — HIGH SPEED UNIT</small><h3>KonoEmc²</h3><p>以 Speedcore、Extratone、Uptempo 为重要方向，同时涉及 Psy 与 Breakcore。风格从高速 Hardcore 的密集节奏推进，到极端速度与音符密度的探索，再到 Psy 的循环律动和 Breakcore 的切分、碎拍结构，形成很宽的节奏实验范围。</p><div class="tags">SPEEDCORE / EXTRATONE / UPTEMPO<br>PSY / BREAKCORE</div></article>
+<article class="person"><small>CREW / 04 — INSTRUMENT / OPEN RANGE</small><h3>KonoNi</h3><p>可以用“啥都有”概括 KonoNi 的风格范围，KonoNi 曾参与 Konoisy 的大量合作作品记录。</p><div class="tags">GUITAR / METAL ROCK / CROSS-GENRE<br>OPEN-ENDED SOUND</div></article>
+<article class="person"><small>CREW / 05 — VOCAL / MC</small><h3>Hoshikawa Shizuku</h3><p>风格包括 Kawaii Future Bass 与 Trance，并承担 MC。其表达方向把更轻盈、明亮、带有可爱感的旋律语言，与 Trance 的持续推进和电子舞曲结构放在一起。抽象、萌系与旋律性也构成其个人创作表达的一部分。<br>（星川雫 / ほしかわしずく / StellaRevDew）</p><div class="tags">KAWAII FUTURE BASS / TRANCE<br>MC / ABSTRACT / MOE<br>MEME</div></article>
+<article class="person"><small>CREW / 06 — EARLY MEMBER</small><h3>cHicopop</h3><p>WEB设计与视觉设计</p><div class="tags">DESIGN / ART</div></article>
+</div>
+<div class="tracklist">
+<div class="track"><span class="n">A / 01</span><b>COMPOSITION</b><span>不同成员带来各自的节奏、旋律、音色与结构想法。</span></div>
+<div class="track"><span class="n">A / 02</span><b>COLLABORATION</b><span>合作是厂牌创作方式的一部分，而不是作品完成后的附加说明。</span></div>
+<div class="track"><span class="n">A / 03</span><b>EXPERIMENT</b><span>跨风格尝试、声音设计与非固定结构共同构成团队的探索范围。</span></div>
+<div class="track"><span class="n">A / 04</span><b>CROSS-MEDIA</b><span>音乐之外，也持续记录游戏、视觉和其他创作项目。</span></div>
+</div>
+</div></section>
+
+<section class="hinotx" id="hinotx"><div class="wrap">
+<div class="section-head"><span class="index">04 — VISUAL IDENTITY</span><h2>HINOTX<br><span class="stroke">SIGNAL / FORM.</span></h2></div>
+<div class="hino-mark">H I NO<span>TX</span></div>
+<p class="intro">Hinotx 与 Konoisy Records 紧密相连，是团队视觉表达与创作企划中的重要名字。</p>
+<p class="bodycopy">视觉不只是把 Logo 放在封面上，而是参与作品本身的构成。现有视觉方向包含 Glitch、错位、重组，以及对旧素材的再加工。《致屏幕彼端的你与我(们)》的早期素材曾被加工后用于 Konoisy Records 的背景视觉。</p>
+<div class="hino-rule"><span>HINOTX / VISUAL EXPERIMENT</span><span>GLITCH — CUT WHITE — REBUILD</span></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="section-head"><span class="index">05 — NEXT FREQUENCY</span><h2>NO FINAL<br><span class="stroke">FORM.</span></h2></div>
+<p class="intro">下一项作品可以是更硬的 Kick、更复杂的节奏、更有旋律性的电子音乐，也可以是游戏与视觉项目。Konoisy 不需要所有作品听起来一样，团队也不需要被一个流派名称概括。</p>
+<p class="bodycopy">这份页面是团队档案的一部分，不是创作边界。音乐会继续变化，成员之间的合作方式也会继续变化。新作品出现时，档案就继续增加新的信号。</p>
+</div></section>
+<div class="manifesto-end"><p>KEEP IT LOUD.</p><p><span>KEEP IT WEIRD.</span></p></div>
+</main>
+<footer><div class="wrap footer-row"><span>KONOISY RECORDS × HINOTX</span><span>INDEPENDENT CREATIVE COLLECTIVE</span><span>END OF TRANSMISSION_</span></div></footer>
+</body>
+</html>
